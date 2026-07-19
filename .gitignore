@@ -1,0 +1,21 @@
+# dependencies & build output
+node_modules/
+.next/
+
+# secrets — NEVER upload
+.env
+.env.*
+
+# real client database — NEVER upload (stays on Mac + VPS only)
+*.db
+*.db-journal
+prisma/dev.db
+data/
+
+# uploaded documents/photos
+public/uploads/
+uploads/
+
+# archives & junk
+*.tar.gz
+.DS_Store

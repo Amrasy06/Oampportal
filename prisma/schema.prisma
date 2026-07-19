@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int    @id @default(autoincrement())
+  email      String @unique
+  password   String
+  name       String
+  role       String // nais, infra_admin, rsp_admin, installer
+  providerId Int?
+  rspId      Int?
+
+  schedules tbl_schedule[]
+}
+
+model InfraProvider {
+  id             Int    @id @default(autoincrement())
+  name           String @unique
+  slug           String @unique
+  logoUrl        String?
+  primaryColor   String @default("#0F1E3B")
+  secondaryColor String @default("#516087")
+
+  rsps RSP[]
+}
+
+model RSP {
+  id             Int    @id @default(autoincrement())
+  name           String
+  slug           String
+  providerId     Int
+  logoUrl        String?
+  primaryColor   String @default("#0F1E3B")
+  secondaryColor String @default("#516087")
+  isWhiteLabel   Boolean @default(false)
+
+  provider InfraProvider @relation(fields: [providerId], references: [id])
+
+  @@unique([slug, providerId])
+}
+
+model tbl_package_plans {
+  PlanID           Int      @id @default(autoincrement())
+  PlanName         String
+  PriceMonthly     Float
+  ContractDuration Int
+  SpeedUpDown      String
+  Description      String?
+  providerId       Int?
+  rspId            Int?
+
+  registrations    tbl_registration[]
+}
+
+model tbl_development {
+  BuildingID        Int      @id @default(autoincrement())
+  BuildingName      String
+  Address           String?
+  BlocksJSON        String?
+  GeneralNameLayout String?
+  Latitude          Float?
+  Longitude         Float?
+  providerId        Int?
+  rspId             Int?
+
+  registrations     tbl_registration[]
+}
+
+model tbl_registration {
+  ID                Int      @id @default(autoincrement())
+  CustomerType      String
+  ClientName        String
+  IC_PassportNumber String   @unique
+  ContactNumber     String
+  EmailAddress      String?
+  UnitNumber        String?
+  FloorNumber       String?
+  BlockNumber       String?
+  BuildingID        Int?
+  PlanID            Int
+  IC_Upload_Link    String?
+  Bill_Upload_Link  String?
+  providerId        Int?
+  rspId             Int?
+
+  building  tbl_development?  @relation(fields: [BuildingID], references: [BuildingID])
+  plan      tbl_package_plans @relation(fields: [PlanID], references: [PlanID])
+  schedules tbl_schedule[]
+}
+
+model tbl_settings {
+  Key        String @id
+  Value      String
+  providerId Int?
+}
+
+model tbl_schedule {
+  InstallationID      Int      @id @default(autoincrement())
+  RegistrationID      Int
+  ScheduledDate       DateTime?
+  PPPOE_Username      String?
+  PPPOE_Password      String?
+  VLAN_ID             Int?
+  InstallationStatus  String   @default("Pending Installation")
+  FiberReady          String?
+  FiberDropPhoto      String?
+  ONUSerialNumber     String?
+  ONUBehaviorPhoto    String?
+  ONUSerialPhoto      String?
+  RouterSerialNumber  String?
+  BroadbandSetupPhoto String?
+  RouterSerialPhoto   String?
+  Urgent              Boolean  @default(false)
+  assignedTo          Int?
+
+  registration tbl_registration @relation(fields: [RegistrationID], references: [ID])
+  user         User?              @relation(fields: [assignedTo], references: [id])
+}

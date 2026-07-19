@@ -1,0 +1,52 @@
+<svg width="1020" height="660" viewBox="0 0 680 440" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="680" height="440" fill="#ffffff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F6B7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+
+<text x="170" y="40" font-size="14" font-weight="bold" fill="#0F1E3B" text-anchor="middle">Now — your Mac (development)</text>
+<text x="510" y="40" font-size="14" font-weight="bold" fill="#0F1E3B" text-anchor="middle">Later — company VPS (production)</text>
+
+<rect x="20" y="56" width="300" height="344" rx="10" fill="#F7FAFC" stroke="#C9D4E0"/>
+<rect x="60" y="76" width="220" height="46" rx="8" fill="#DCE9F7" stroke="#0F1E3B"/>
+<text x="170" y="95" font-size="13" font-weight="bold" fill="#0F1E3B" text-anchor="middle">Browser</text>
+<text x="170" y="112" font-size="11" fill="#44546A" text-anchor="middle">localhost:3000</text>
+<line x1="170" y1="122" x2="170" y2="150" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<rect x="60" y="154" width="220" height="52" rx="8" fill="#0E8388" stroke="#0F1E3B"/>
+<text x="170" y="176" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Next.js app</text>
+<text x="170" y="194" font-size="11" fill="#E3F4F4" text-anchor="middle">npm run dev (Terminal window)</text>
+<line x1="170" y1="206" x2="170" y2="236" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="180" y="226" font-size="10" fill="#5F6B7A">read / write</text>
+
+<rect x="60" y="240" width="220" height="52" rx="8" fill="#DFF0DF" stroke="#1B7F3B"/>
+<text x="170" y="262" font-size="13" font-weight="bold" fill="#1B3B1B" text-anchor="middle">dev.db (database file)</text>
+<text x="170" y="280" font-size="11" fill="#446644" text-anchor="middle">inside project folder / prisma</text>
+
+<text x="170" y="330" font-size="11" fill="#5F6B7A" text-anchor="middle">No Docker running</text>
+<text x="170" y="348" font-size="11" fill="#5F6B7A" text-anchor="middle">Everything stops when Terminal closes</text>
+
+<rect x="360" y="56" width="300" height="344" rx="10" fill="#F7FAFC" stroke="#C9D4E0"/>
+<rect x="400" y="76" width="220" height="46" rx="8" fill="#DCE9F7" stroke="#0F1E3B"/>
+<text x="510" y="95" font-size="13" font-weight="bold" fill="#0F1E3B" text-anchor="middle">Users (browser)</text>
+<text x="510" y="112" font-size="11" fill="#44546A" text-anchor="middle">portal.company.com — HTTPS</text>
+<line x1="510" y1="122" x2="510" y2="148" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<rect x="400" y="152" width="220" height="42" rx="8" fill="#0E8388" stroke="#0F1E3B"/>
+<text x="510" y="170" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Caddy</text>
+<text x="510" y="187" font-size="11" fill="#E3F4F4" text-anchor="middle">auto SSL certificate</text>
+<line x1="510" y1="194" x2="510" y2="222" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<rect x="378" y="226" width="264" height="150" rx="8" fill="none" stroke="#8A97A8" stroke-dasharray="5 4"/>
+<text x="510" y="246" font-size="11" font-weight="bold" fill="#5F6B7A" text-anchor="middle">DOCKER (24/7, auto-restart)</text>
+
+<rect x="392" y="258" width="112" height="76" rx="8" fill="#0E8388" stroke="#0F1E3B"/>
+<text x="448" y="288" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">App</text>
+<text x="448" y="305" font-size="11" fill="#E3F4F4" text-anchor="middle">container</text>
+<line x1="504" y1="296" x2="524" y2="296" stroke="#5F6B7A" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<rect x="528" y="258" width="100" height="76" rx="8" fill="#DFF0DF" stroke="#1B7F3B"/>
+<text x="578" y="282" font-size="13" font-weight="bold" fill="#1B3B1B" text-anchor="middle">Volume</text>
+<text x="578" y="299" font-size="11" fill="#446644" text-anchor="middle">dev.db +</text>
+<text x="578" y="314" font-size="11" fill="#446644" text-anchor="middle">uploads</text>
+
+<text x="510" y="394" font-size="11" fill="#5F6B7A" text-anchor="middle">Volume survives every app update · backed up nightly</text>
+</svg>
